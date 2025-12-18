@@ -1,0 +1,17 @@
+/* App.css - Global layout and centering */
+
+body {
+  min-height: 100vh;
+  background: #f2ffab; /* app-root background */
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.app-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column; /* stack login/register forms vertically if needed */
+  padding: 1rem;
+}

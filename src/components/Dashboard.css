@@ -1,0 +1,316 @@
+.dashboard-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f4f7fb 0%, #ffffff 100%);
+  padding: 24px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  color: #0b2545;
+}
+
+/* Navbar */
+.dashboard-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #003087; /* PayPal deep blue */
+  color: #ffffff;
+  padding: 14px 22px;
+  border-radius: 10px;
+  margin-bottom: 26px;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 6px 18px rgba(3, 37, 76, 0.12);
+}
+
+
+/* Floating Dashboard Section */
+.dashboard-floating {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 32px 28px;
+  max-width: 1000px;
+  margin: 0 auto;
+  box-shadow: 0 12px 30px rgba(9, 30, 66, 0.08);
+  color: #0b2545;
+}
+
+/* Animated decorative lines (modern finance UI) */
+.animated-lines {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  transform: translateX(-50%);
+  width: 92%;
+  height: 56px;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 2;
+}
+.animated-lines .line {
+  position: absolute;
+  left: -20%;
+  top: 0;
+  width: 140%;
+  height: 3px;
+  border-radius: 999px;
+  opacity: 0.14;
+  transform-origin: left center;
+}
+.animated-lines .line1 { background: linear-gradient(90deg, rgba(0,112,186,0.0), rgba(0,112,186,0.18), rgba(0,112,186,0.0)); animation: lineMove 8s linear infinite; top: 6px; height: 4px; }
+.animated-lines .line2 { background: linear-gradient(90deg, rgba(0,112,186,0.0), rgba(0,160,230,0.18), rgba(0,112,186,0.0)); animation: lineMove 11s linear infinite reverse; top: 20px; height: 3px; }
+.animated-lines .line3 { background: linear-gradient(90deg, rgba(0,112,186,0.0), rgba(0,200,150,0.12), rgba(0,112,186,0.0)); animation: lineMove 14s linear infinite; top: 34px; height: 2px; }
+
+@keyframes lineMove {
+  0% { transform: translateX(-30%) scaleX(0.6); opacity: 0; }
+  20% { opacity: 0.16; }
+  50% { transform: translateX(0%) scaleX(1); opacity: 0.22; }
+  80% { opacity: 0.12; }
+  100% { transform: translateX(30%) scaleX(0.7); opacity: 0; }
+}
+
+/* Balance card */
+.balance-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, rgba(0,112,186,0.06), rgba(0,160,230,0.02));
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 10;
+}
+.balance-label { font-size: 0.9rem; color: rgba(11,37,69,0.7); }
+.balance-amount { font-size: 1.6rem; font-weight: 700; color: #042a55; }
+.balance-actions { display: flex; gap: 10px; }
+.btn-primary { background: #0070ba; color: white; border: none; padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 700; }
+.btn-secondary { background: transparent; color: #0070ba; border: 1px solid rgba(0,112,186,0.18); padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 700; }
+
+/* Muted text */
+.muted { color: rgba(11,37,69,0.55); }
+
+/* Cashback / rewards accents */
+.reward-btn.cashback { background: linear-gradient(135deg, #fffae6, #fff4e1); border: 1px solid #ffd39b; }
+.reward-btn.rewards { background: linear-gradient(135deg, #f0fbff, #eaf6ff); border: 1px solid #bfe8ff; }
+
+/* AI Assistant styles */
+.ai-assistant { position: fixed; right: 18px; bottom: 18px; z-index: 600; }
+.ai-assistant .ai-toggle { width: 56px; height: 56px; border-radius: 50%; background: #0070ba; color: #fff; border: none; cursor: pointer; box-shadow: 0 8px 20px rgba(3,37,76,0.18); font-size: 22px; }
+.ai-assistant.open .ai-toggle { transform: rotate(20deg); }
+.ai-panel { width: 320px; max-height: 420px; background: #fff; border-radius: 12px; box-shadow: 0 18px 60px rgba(3,37,76,0.18); overflow: hidden; display: flex; flex-direction: column; margin-bottom: 10px; }
+.ai-header { padding: 12px 14px; background: linear-gradient(90deg,#003087,#0070ba); color: #fff; font-weight: 700; }
+.ai-messages { padding: 10px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.ai-msg { padding: 8px 10px; border-radius: 8px; max-width: 86%; }
+.ai-msg.bot { background: #f1f7ff; align-self: flex-start; color: #05345a; }
+.ai-msg.user { background: #e6f7ff; align-self: flex-end; color: #024e76; }
+.ai-controls { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #eef6ff; }
+.ai-controls input { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid #dcefff; }
+.ai-controls button { padding: 8px 12px; border-radius: 8px; border: none; background: #0070ba; color: #fff; cursor: pointer; }
+
+.dashboard-container.dark { background: linear-gradient(180deg,#0f1724 0%, #0b1220 100%); color: #e6eef9; }
+
+/* --- Navbar --- */
+.dashboard-navbar .nav-left {
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dashboard-navbar .nav-right { position: relative; }
+
+/* --- Profile Section --- */
+.profile-section img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid rgba(255,255,255,0.08);
+}
+.profile-dropdown { 
+  display: none; 
+  position: absolute; 
+  top: 56px; 
+  right: 0; 
+  background: #ffffff; 
+  color: #0b2545; 
+  padding: 12px; 
+  border-radius: 10px; 
+  box-shadow: 0 8px 30px rgba(3,37,76,0.12); 
+  flex-direction: column;
+  gap: 8px;
+  z-index: 40;
+  min-width: 220px;
+}
+.profile-section:hover .profile-dropdown { display: flex; }
+.dashboard-container.dark .profile-dropdown { background: #0b1220; color: #e6eef9; }
+
+/* --- Welcome Section --- */
+.welcome-text {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 18px 0 14px;
+  transition: opacity 0.8s ease;
+}
+.fade-in { opacity: 1; }
+.fade-out { opacity: 0; }
+.username { color: #0070ba; }
+
+/* --- Dashboard Cards --- */
+.dashboard-card {
+  background: linear-gradient(180deg,#ffffff 0%, #fbfdff 100%);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 18px;
+  box-shadow: 0 10px 24px rgba(9,30,66,0.06);
+}
+.dashboard-container.dark .dashboard-card { background: #071428; }
+
+/* --- Payment Section --- */
+.swipe-payment button {
+  margin: 6px 8px 6px 0;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  font-weight: 600;
+}
+.swipe-payment button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(3,37,76,0.08); }
+.swipe-payment button:first-child {
+  background: #0070ba; /* primary PayPal blue */
+  color: #fff;
+}
+.swipe-payment button:last-child {
+  background: #eaf6ff;
+  color: #0070ba;
+  border: 1px solid rgba(0,112,186,0.12);
+}
+
+/* --- Rewards & Cashback --- */
+.rewards-section {
+  display: flex;
+  gap: 18px;
+  margin-top: 20px;
+}
+.reward-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e1e9f6;
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  width: 110px;
+  gap: 8px;
+}
+.reward-btn img {
+  width: 48px;
+  height: 48px;
+}
+.dashboard-container.dark .reward-btn { background: #071428; color: #e6eef9; border-color: rgba(255,255,255,0.04); }
+
+
+/* Popup overlay */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(3,37,76,0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 400;
+}
+
+/* Popup content */
+.popup-content {
+  background: #ffffff;
+  padding: 20px 28px;
+  border-radius: 12px;
+  max-width: 420px;
+  width: 86%;
+  color: #0b2545;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(3,37,76,0.12);
+}
+
+.popup-content h3 {
+  margin-bottom: 15px;
+}
+
+.popup-content button {
+  margin-top: 14px;
+  padding: 10px 18px;
+  border: none;
+  background: #0070ba;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Responsive rules */
+@media (max-width: 1100px) {
+  .dashboard-container { padding: 20px; }
+  .dashboard-floating { padding: 26px 20px; }
+  .dashboard-navbar { padding: 12px 18px; }
+  .dashboard-navbar .nav-left { font-size: 1.1rem; }
+}
+
+@media (max-width: 900px) {
+  .dashboard-container { max-width: 920px; }
+  .dashboard-floating { padding: 22px 18px; }
+  .dashboard-card { padding: 16px; }
+  .welcome-text { font-size: 1.35rem; }
+  .profile-section img { width: 40px; height: 40px; }
+  .profile-dropdown { top: 56px; right: 6px; min-width: 200px; }
+  .rewards-section { gap: 14px; }
+}
+
+@media (max-width: 600px) {
+  .dashboard-navbar { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .dashboard-navbar .nav-left { font-size: 1rem; }
+  .dashboard-navbar .nav-right { align-self: stretch; display: flex; justify-content: flex-end; }
+  .profile-section img { width: 36px; height: 36px; }
+  .profile-dropdown { right: 8px; top: 52px; min-width: 180px; }
+
+  .dashboard-floating { padding: 18px; }
+  .dashboard-card { margin-top: 14px; padding: 14px; }
+
+  /* Payments: stack for small screens */
+  .swipe-payment { display: flex; flex-wrap: wrap; gap: 8px; }
+  .swipe-payment button { width: calc(50% - 8px); padding: 12px; }
+  .swipe-payment button:first-child { order: 1; }
+  .swipe-payment button:last-child { order: 2; }
+
+  /* Rewards become horizontally scrollable */
+  .rewards-section { gap: 12px; overflow-x: auto; padding-bottom: 6px; }
+  .reward-btn { width: 96px; padding: 10px; }
+
+  .welcome-text { text-align: left; }
+
+  /* Popup full screen adjustments */
+  .popup-content { width: 92%; max-width: 520px; padding: 18px; }
+}
+
+@media (max-width: 400px) {
+  .swipe-payment button { width: 100%; }
+  .dashboard-navbar .nav-right { justify-content: space-between; width: 100%; }
+  .welcome-text { font-size: 1.1rem; }
+  .reward-btn img { width: 40px; height: 40px; }
+}
+
+/* Larger desktop enhancements */
+@media (min-width: 1200px) {
+  .dashboard-container { max-width: 1200px; }
+  .dashboard-floating { padding: 40px; }
+  .dashboard-card { display: grid; grid-template-columns: 1fr 320px; gap: 20px; align-items: start; }
+  .swipe-payment { justify-self: start; }
+}
